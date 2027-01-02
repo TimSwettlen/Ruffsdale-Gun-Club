@@ -45,3 +45,4 @@ Edit `content.js`. Dates must use `YYYY-MM-DD`. Do not add unconfirmed dates, ti
 - Club photo gallery using supplied Ruffsdale assets
 - Merchandise catalog preview
 - Friends of Ruffsdale informational section
+Version 3 preview deployment enabled.
