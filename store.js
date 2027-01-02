@@ -1,1 +1,60 @@
-(()=>{const items=[{id:'hat',name:'Ruffsdale Club Hat',price:20,detail:'Example club cap. Price and design to be confirmed.',image:'assets/demo-hat.svg',alt:'Illustration of a club hat',note:'Sample price'},{id:'mug',name:'Club Coffee Mug',price:10,detail:'Show your club pride with a Ruffsdale coffee mug.',image:'assets/mugs.webp',alt:'Club coffee mug announcement',note:'Price from club poster'},{id:'card',name:'10-Round Card',price:50,detail:'Prepaid card for ten rounds. $5 per round. Demo only.',image:'assets/demo-round-card.svg',alt:'Illustration of a ten-round card',note:'Proposed club offer'}];const cart=new Map();const $=s=>document.querySelector(s);const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};let total=0;function change(id,delta){const q=(cart.get(id)||0)+delta;if(q>0)cart.set(id,Math.min(q,99));else cart.delete(id);$('#order-status').textContent='';render()}for(const item of items){const card=node('article','product-card');const img=node('img','product-img');img.src=item.image;img.alt=item.alt;const body=node('div','product-body');const btn=node('button','btn shop-btn','Add to cart');btn.onclick=()=>change(item.id,1);body.append(node('p','eyebrow',item.note),node('h3','',item.name),node('p','',item.detail),node('strong','product-price',money(item.price)),btn);card.append(img,body);$('#products').append(card)}function render(){const list=$('#cart-items');list.replaceChildren();let count=0;total=0;for(const [id,q] of cart){const item=items.find(x=>x.id===id);count+=q;total+=q*item.price;const row=node('div','cart-line');const title=node('strong','',item.name);const controls=node('div','quantity');const minus=node('button','','−');minus.setAttribute('aria-label','Remove one '+item.name);minus.onclick=()=>change(id,-1);const plus=node('button','','+');plus.setAttribute('aria-label','Add one '+item.name);plus.onclick=()=>change(id,1);controls.append(minus,node('span','',String(q)),plus);row.append(title,node('span','',money(q*item.price)),controls);list.append(row)}if(!count)list.append(node('p','muted','Your cart is empty.'));$('#cart-count').textContent=count;$('#cart-total').textContent=money(total);$('#checkout').disabled=!count}const dialog=$('#shop-dialog');$('#checkout').onclick=()=>{const review=$('#checkout-review');review.replaceChildren();for(const [id,q] of cart){const item=items.find(x=>x.id===id);review.append(node('p','',`${q} × ${item.name} — ${money(q*item.price)}`))}review.append(node('strong','',`Demo subtotal: ${money(total)}`));dialog.showModal()};$('#shop-close').onclick=()=>dialog.close();$('#place-demo').onclick=()=>{cart.clear();render();dialog.close();$('#order-status').textContent='Demo order complete! No payment was taken and no actual order was placed.'};render()})();
+(() => {
+  const items = [
+    { id:"mug", name:"Ruffsdale Club Coffee Mug", price:10, detail:"Club mug advertised at $10. Confirm current availability with the club.", image:"assets/mugs.webp", alt:"Ruffsdale Gun Club coffee mug sale flyer", note:"Advertised price · availability to confirm" },
+    { id:"card", name:"10-Round Practice Card", price:50, detail:"Ten practice rounds for $50, as previously advertised. Confirm current offer before purchase.", image:"assets/demo-round-card.svg", alt:"Illustration of a ten-round practice card", note:"Previously advertised · confirm current offer" },
+    { id:"hat", name:"Ruffsdale Club Hat", price:null, detail:"Club apparel concept. Design, price and availability to be confirmed.", image:"assets/demo-hat.svg", alt:"Illustration of a club hat", note:"Proposed merchandise" }
+  ];
+  const cart = new Map();
+  const $ = selector => document.querySelector(selector);
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const money = n => n === null ? "Price to be confirmed" : n.toLocaleString("en-US", {style:"currency",currency:"USD"});
+  function renderProducts() {
+    items.forEach(item => {
+      const card = node("article", "product-card");
+      const img = node("img", "product-img");
+      img.src = item.image; img.alt = item.alt; img.loading = "lazy";
+      const body = node("div", "product-body");
+      body.append(node("p", "eyebrow", item.note), node("h3", "", item.name), node("p", "", item.detail), node("strong", "product-price", money(item.price)));
+      const button = node("button", "btn shop-btn", "Add to interest list");
+      button.type = "button";
+      button.addEventListener("click", () => {
+        cart.set(item.id, (cart.get(item.id) || 0) + 1);
+        renderCart();
+      });
+      body.append(button); card.append(img, body); $("#products").append(card);
+    });
+  }
+  function renderCart() {
+    const list = $("#cart-items"); list.replaceChildren();
+    let count = 0;
+    for (const [id, quantity] of cart) {
+      const item = items.find(x => x.id === id); count += quantity;
+      const row = node("div", "cart-line");
+      row.append(node("strong", "", item.name), node("span", "", `Quantity: ${quantity}`));
+      list.append(row);
+    }
+    if (!count) list.append(node("p", "muted", "No items selected."));
+    $("#checkout").disabled = count === 0;
+  }
+  renderProducts(); renderCart();
+  const dialog = $("#shop-dialog");
+  $("#checkout").addEventListener("click", () => {
+    const review = $("#checkout-review"); review.replaceChildren();
+    for (const [id, quantity] of cart) {
+      const item = items.find(x => x.id === id);
+      review.append(node("p", "", `${quantity} × ${item.name}`));
+    }
+    dialog.showModal();
+  });
+  $("#shop-close").addEventListener("click", () => dialog.close());
+  $("#place-demo").addEventListener("click", () => {
+    dialog.close();
+    cart.clear(); renderCart();
+    $("#order-status").textContent = "Interest list cleared. No order was submitted. Please contact the club for availability.";
+  });
+})();

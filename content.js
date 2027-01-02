@@ -1,17 +1,58 @@
-// Edit these lists to maintain the website. Dates use YYYY-MM-DD.
+// Ruffsdale Gun Club — Version 3.0 content
+// Update event dates in YYYY-MM-DD format. Only publish dates confirmed by the club.
 window.clubContent = {
- events: [
- {date:"2027-01-01",title:"New Year's Day gathering",time:"9:00 AM",description:"New Year's Day at the clubhouse. Covered-dish gathering; the club will supply hot dogs, kielbasa and kraut."},
- {date:"2027-01-03",title:"Club open day",time:"10:00 AM – 2:00 PM",description:"Club open day, as listed in the January schedule."}
- ],
- news: [
- {date:"2026-12-26",title:"A look back at December",image:"night-field",description:"Photos from a memorable evening at the club."},
- {date:"2026-12-23",title:"Celebrating the holidays together",image:"holiday-gathering",description:"Members and friends gathered at the clubhouse during the holiday season."},
- {date:"",title:"Behind the scenes",image:"volunteers",description:"A look at the people who keep the clubhouse running."},
- {date:"",title:"Clubhouse and grounds",image:"improvements",description:"A glimpse of recent work around the club."},
- {date:"",title:"Club keepsakes",image:"mugs",description:"The club's commemorative mug, featuring the established-1895 emblem. Check with the club for current availability."}
- ],
- photos:[
- {image:"clubhouse",caption:"A day at the clubhouse"}, {image:"holiday-party",caption:"Holiday gathering"}, {image:"night-clubhouse",caption:"An evening at the club"}, {image:"volunteers",caption:"Behind the counter"}, {image:"holiday-gathering",caption:"Celebrating together"}, {image:"night-field",caption:"The grounds after dark"}, {image:"improvements",caption:"Work around the grounds"}, {image:"night-range",caption:"Nighttime views"}
- ]
+  events: [
+    {
+      date: "2027-01-01",
+      title: "New Year's Day Calcutta",
+      time: "Doors 9:00 AM · Auction 10:00 AM",
+      description: "New Year's Day club shoot. 43 shooters attended; see the event recap in Club News."
+    },
+    {
+      date: "2027-01-03",
+      title: "Club open day",
+      time: "10:00 AM – 2:00 PM",
+      description: "Club open day, as listed on the January club schedule."
+    }
+  ],
+  news: [
+    {
+      date: "2027-01-01",
+      title: "43 shooters kick off 2027 at Ruffsdale",
+      image: "new-year",
+      description: "Ruffsdale Gun Club welcomed 43 shooters for its New Year's Day Calcutta. Congratulations to Ian D., the event winner, and thank you to everyone who came out and helped start the year together."
+    },
+    {
+      date: "2026-12-26",
+      title: "Blacklight shoot brings the color",
+      image: "night-field",
+      description: "A look at the club's blacklight shooting and the fun of an evening on the range."
+    },
+    {
+      date: "2026-12-23",
+      title: "Celebrating the holidays together",
+      image: "holiday-gathering",
+      description: "Members and friends gathered at the clubhouse during the holiday season."
+    },
+    {
+      date: "",
+      title: "Thank you to our volunteers",
+      image: "volunteers",
+      description: "Our club depends on members who give their time and energy. We appreciate the people who help keep things moving."
+    }
+  ],
+  photos: [
+    { image: "clubhouse", caption: "Clubhouse and grounds" },
+    { image: "night-field", caption: "Blacklight shooting" },
+    { image: "night-range", caption: "Night on the range" },
+    { image: "night-clubhouse", caption: "Clubhouse after dark" },
+    { image: "volunteers", caption: "Club volunteers" },
+    { image: "holiday-gathering", caption: "Holiday gathering" },
+    { image: "holiday-party", caption: "Club community" },
+    { image: "improvements", caption: "Improvements around the grounds" },
+    { image: "high-guns", caption: "Blacklight shoot high guns announcement" },
+    { image: "schedule", caption: "January club schedule" },
+    { image: "blacklight-poster", caption: "Blacklight shoot announcement" },
+    { image: "mugs", caption: "Ruffsdale club mugs" }
+  ]
 };
