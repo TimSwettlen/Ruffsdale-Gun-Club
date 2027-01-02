@@ -27,12 +27,12 @@ Edit `content.js`. Dates must use `YYYY-MM-DD`. Do not add unconfirmed dates, ti
 - Address: 741 State Route 31, Ruffs Dale, PA 15679.
 - New Year's Day 2027 Calcutta: 43 shooters; winner Ian D.
 - New Year's Day schedule details: doors 9:00 AM, auction 10:00 AM.
-- Previously discussed Lewis scoring: combined 16-yard and handicap scores.
+- Lewis scoring: combined 16-yard and handicap scores. The discussed program is 25 16-yard targets plus 50 handicap targets (75 total).
 - Previously discussed Lewis class structure: 4 classes for 40+ shooters, 3 for 20–39, 2 for fewer than 20.
 - Previously discussed Calcutta payout split: 60% buyer / 40% shooter; event announcement should confirm the split.
 
 ## Items intentionally marked as provisional
-- Jan. 3, 2027 open-day listing is carried forward from the existing January schedule and should be checked before relying on it.
+- Jan. 3, 2027 open-day listing is explicitly marked provisional because it was carried forward from the earlier January schedule and has not been reconfirmed.
 - Merchandise availability and prices must be confirmed by the club. The interest list is not a real order system.
 - No online payments, membership transactions, donation collection or actual store checkout are enabled.
 - The Friends of Ruffsdale section is informational. It does not solicit or process donations.
@@ -46,3 +46,10 @@ Edit `content.js`. Dates must use `YYYY-MM-DD`. Do not add unconfirmed dates, ti
 - Merchandise catalog preview
 - Friends of Ruffsdale informational section
 Version 3 preview deployment enabled.
+
+
+## Version 3.0 update in this package
+- Marked the Jan. 3 open-day listing as provisional in the calendar so visitors are told to confirm before travelling.
+- Made the combined Lewis scoring explanation explicit: 16-yard hits plus handicap hits, using the discussed 25 + 50 target program.
+- Clarified that Calcutta payout details and tie procedures must be confirmed in each event announcement.
+- Retained the supplied club photographs and current informational merchandise preview.

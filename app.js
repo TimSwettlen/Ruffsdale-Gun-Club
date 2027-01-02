@@ -78,7 +78,7 @@
   // Upcoming events, including today
   const upcoming = data.events.filter(e => e.date >= today).sort((a,b) => a.date.localeCompare(b.date));
   upcoming.forEach(event => {
-    const item = make("article", "event-item");
+    const item = make("article", `event-item${event.provisional ? " provisional" : ""}`);
     item.dataset.date = event.date;
     const dateBox = make("div", "event-date");
     dateBox.append(make("span", "", fmt(event.date, {month:"short"})), make("strong", "", fmt(event.date, {day:"numeric"})));

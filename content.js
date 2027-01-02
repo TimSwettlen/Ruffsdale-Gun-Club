@@ -10,9 +10,10 @@ window.clubContent = {
     },
     {
       date: "2027-01-03",
-      title: "Club open day",
-      time: "10:00 AM – 2:00 PM",
-      description: "Club open day, as listed on the January club schedule."
+      title: "Club open day (provisional)",
+      provisional: true,
+      time: "10:00 AM · confirm before visiting",
+      description: "This date was carried forward from an earlier January schedule and has not been reconfirmed. Please contact the club before making plans."
     }
   ],
   news: [
