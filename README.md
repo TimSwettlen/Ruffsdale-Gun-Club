@@ -17,3 +17,4 @@ This is a static site: email is the submission workflow; no accounts, member upl
 
 ## Demo club store (V2)
 The store is a static prototype. Add items, adjust quantities, review and simulate an order. No personal information, payment, order transmission, persistence, or redeemable credit is implemented. Hat price ($20) and design are placeholders; mug price ($10) is from the supplied poster; ten-round card ($50) is the proposed offer. For later deployment, evaluate a provider that supports the club’s activities and requirements, hosted checkout for approved products, inventory, tax, receipts and secure fulfillment. Never put payment secrets in GitHub Pages. Product data are in store.js.
+Cloudflare automatic deployment connected - January 2027.
